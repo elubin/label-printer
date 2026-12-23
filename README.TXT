@@ -1,4 +1,6 @@
-4BARCODE / Arkscan 4B-2054N — USB label printer shared on the LAN (Docker on OpenMediaVault)
+OFFNOVA / 4BARCODE / Arkscan 4B-2054N — USB label printer shared on the LAN (Docker on OpenMediaVault)
+
+Same hardware (e.g. OFFNOVA 4B-2054N, USB); CUPS usually sees it as 4BARCODE 4B-2054N.
 
 Shares the printer with CUPS (IPP on port 631) using the vendor Linux driver
 (printer-driver-4barcode, 4B-2054N.ppd / TSPL2).
