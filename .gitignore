@@ -1,0 +1,5 @@
+.env
+data/cups/**
+!data/cups/.gitkeep
+node_modules/
+_deb_extract/

@@ -1,0 +1,14 @@
+{
+  "name": "label-printer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "4BARCODE 4B-2054N CUPS share over the network (Docker / OMV).",
+  "scripts": {
+    "start": "node src/index.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

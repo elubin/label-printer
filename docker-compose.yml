@@ -1,0 +1,26 @@
+services:
+  label-printer:
+    build: .
+    container_name: label-printer
+    env_file:
+      - .env
+    environment:
+      TZ: America/New_York
+      WEB_PORT: "${WEB_PORT:-8893}"
+      WEB_UI_ENABLED: "${WEB_UI_ENABLED:-1}"
+      CUPS_PORT: "${CUPS_PORT:-631}"
+      PRINTER_QUEUE_NAME: "${PRINTER_QUEUE_NAME:-4B-2054N-THERMAL}"
+      PRINTER_PPD: "${PRINTER_PPD:-4barcode/4B-2054N.ppd}"
+      PRINTER_DEVICE_URI: "${PRINTER_DEVICE_URI:-}"
+      PRINTER_HOSTNAME: "${PRINTER_HOSTNAME:-}"
+      CUPS_ADMIN_PASSWORD: "${CUPS_ADMIN_PASSWORD:-}"
+      CUPS_MANAGED_CONFIG: "${CUPS_MANAGED_CONFIG:-1}"
+    ports:
+      - "${CUPS_PORT:-631}:631"
+      - "${WEB_PORT:-8893}:${WEB_PORT:-8893}"
+    volumes:
+      - ./data/cups:/etc/cups
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+    restart: unless-stopped

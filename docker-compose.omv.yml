@@ -1,0 +1,25 @@
+---
+# OMV Compose: env + CUPS config on SMB share (same pattern as check-mia-heat-score).
+services:
+  label-printer:
+    image: ghcr.io/elubin/label-printer:latest
+    container_name: label-printer
+    env_file:
+      - /srv/dev-disk-by-uuid-6373d483-5401-48d3-bc9c-7c13a456d002/Network-Share/label-printer/.env
+    environment:
+      - TZ=America/New_York
+      - WEB_PORT=8893
+      - WEB_UI_ENABLED=1
+      - CUPS_PORT=631
+      - PRINTER_QUEUE_NAME=4B-2054N-THERMAL
+      - PRINTER_PPD=4barcode/4B-2054N.ppd
+      - CUPS_MANAGED_CONFIG=1
+    ports:
+      - "631:631"
+      - "8893:8893"
+    volumes:
+      - /srv/dev-disk-by-uuid-6373d483-5401-48d3-bc9c-7c13a456d002/Network-Share/label-printer/data/cups:/etc/cups
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+    restart: unless-stopped
